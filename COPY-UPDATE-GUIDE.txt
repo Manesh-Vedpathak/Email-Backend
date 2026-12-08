@@ -1,0 +1,58 @@
+AUTHENTICATION BACKEND — MERGED OTP UPDATE
+============================================
+
+This package is assembled using your uploaded main authentication-backend ZIP as the base
+and your uploaded authentication-backend-otp ZIP as the update overlay.
+
+It contains the full project source, not only the new OTP files.
+
+ECLIPSE UPDATE
+--------------
+1. Back up your current Eclipse project folder.
+2. Stop the running Spring Boot app.
+3. Extract this ZIP.
+4. Copy the CONTENTS of the extracted authentication-backend folder into your existing
+   Eclipse authentication-backend project folder, allowing files to be replaced.
+5. In Eclipse: select project > press F5 (Refresh).
+6. Right-click project > Maven > Update Project > OK.
+7. Keep your existing MySQL database. Do not drop it.
+8. Configure MAIL_USERNAME and MAIL_APP_PASSWORD as environment variables.
+9. Run AuthenticationApplication.java as Spring Boot App.
+
+NEW FILES
+---------
+controller/PasswordResetController.java
+dto/ForgotPasswordRequest.java
+dto/VerifyOtpRequest.java
+dto/ResetPasswordRequest.java
+entity/PasswordResetOtp.java
+entity/PasswordResetGrant.java
+repository/PasswordResetOtpRepository.java
+repository/PasswordResetGrantRepository.java
+service/CaptchaService.java
+service/PasswordResetService.java
+postman/Password-Reset-APIs.postman_collection.json
+
+UPDATED FILES
+-------------
+pom.xml (adds Spring Boot Mail)
+src/main/resources/application.properties (adds Gmail SMTP and OTP settings)
+src/main/java/com/authsystem/authentication/AuthenticationApplication.java
+src/main/java/com/authsystem/authentication/config/SecurityConfig.java
+README.md
+
+GMAIL CONFIGURATION — WINDOWS POWERSHELL
+----------------------------------------
+$env:MAIL_USERNAME="your-gmail-address@gmail.com"
+$env:MAIL_APP_PASSWORD="your-google-app-password"
+mvn spring-boot:run
+
+Do not paste your Google App Password into chat or commit it to Git.
+
+IMPORTANT
+---------
+- The ZIP is source code; your local database credentials still need to match your MySQL setup.
+- The included default JWT secret is for local development only.
+- Existing user rows should be preserved by Hibernate ddl-auto=update, but back up the database first.
+- The OTP CAPTCHA challenge is held in application memory; for multi-server production use a shared store.
+- Build/run and Gmail delivery must be tested in your Eclipse environment.
