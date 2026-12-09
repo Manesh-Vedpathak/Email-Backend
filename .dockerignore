@@ -1,0 +1,10 @@
+target/
+.git/
+.github/
+.settings/
+.classpath
+.project
+*.log
+.env
+.env.*
+application-local.properties
